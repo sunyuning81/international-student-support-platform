@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KU-ISSP: 고려대학교 유학생 학업·생활 통합 관리 플랫폼</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-graduation-cap" style="font-size: 2rem; color: var(--ku-crimson);"></i>
+        <div class="sidebar-logo-text">
+          <h1 data-i18n="app-title">KU-ISSP</h1>
+          <span data-i18n="app-subtitle">KU International Student</span>
+        </div>
+        <button class="menu-toggle" id="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <ul class="sidebar-menu" id="sidebar-menu">
+        <li class="menu-item active" data-target="dashboard">
+          <a href="#"><i class="fa-solid fa-chart-pie"></i><span data-i18n="menu-dashboard">대시보드</span></a>
+        </li>
+        <li class="menu-item" data-target="schedule">
+          <a href="#"><i class="fa-solid fa-calendar-days"></i><span data-i18n="menu-schedule">수업 일정</span></a>
+        </li>
+        <li class="menu-item" data-target="tasks">
+          <a href="#"><i class="fa-solid fa-list-check"></i><span data-i18n="menu-tasks">과제/시험</span></a>
+        </li>
+        <li class="menu-item" data-target="life">
+          <a href="#"><i class="fa-solid fa-circle-info"></i><span data-i18n="menu-life">대학 생활</span></a>
+        </li>
+        <li class="menu-item" data-target="korean">
+          <a href="#"><i class="fa-solid fa-language"></i><span data-i18n="menu-korean">한국어 지원</span></a>
+        </li>
+        <li class="menu-item" data-target="mypage">
+          <a href="#"><i class="fa-solid fa-user"></i><span data-i18n="menu-mypage">마이페이지</span></a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <p>© 2026 Korea University</p>
+        <p data-i18n="footer-made-for">유학생 생활 적응 지원</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-welcome">
+          <h2 id="welcome-title"><span data-i18n="welcome-prefix">안녕하세요,</span> <span id="user-display-name">손옥영</span><span data-i18n="welcome-suffix">님!</span></h2>
+          <p id="current-date-text">2026년 6월 11일 목요일</p>
+        </div>
+
+        <div class="header-actions">
+          <!-- Language Selector -->
+          <div class="lang-selector">
+            <button class="lang-btn" id="lang-btn">
+              <i class="fa-solid fa-globe"></i>
+              <span id="current-lang-label">한국어</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="lang-dropdown" id="lang-dropdown">
+              <button class="lang-option active" data-lang="ko">한국어</button>
+              <button class="lang-option" data-lang="en">English</button>
+              <button class="lang-option" data-lang="zh">中文 (简体)</button>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn" id="theme-toggle-btn">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <div class="content-body">
+        
+        <!-- ==========================================
+             1. DASHBOARD VIEW
+             ========================================== -->
+        <section id="section-dashboard" class="page-section active">
+          <!-- Welcome Banner -->
+          <div class="banner-card">
+            <div class="banner-content">
+              <h2 class="banner-title" data-i18n="banner-title">KU 캠퍼스 라이프에 오신 것을 환영합니다!</h2>
+              <p class="banner-sub" data-i18n="banner-subtitle">수업 일정, 과제, 시험 일정을 체계적으로 관리하고 고려대학교 생활 정보와 대학 학습 한국어 가이드를 확인해보세요.</p>
+              <div class="profile-tags">
+                <span class="profile-tag"><i class="fa-solid fa-id-card"></i><span id="banner-student-id">2025130931</span></span>
+                <span class="profile-tag"><i class="fa-solid fa-building-columns"></i><span id="banner-department">영어영문학과</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="stat-classes">등록된 수업</span>
+                <span class="stat-value" id="stat-class-count">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="stat-assignments">진행 중인 과제</span>
+                <span class="stat-value" id="stat-assignment-count">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="stat-info">
+                <span class="stat-label" data-i18n="stat-exams">다가오는 시험</span>
+                <span class="stat-value" id="stat-exam-count">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Widgets Grid -->
+          <div class="grid-main">
+            <!-- Left Side: Today's Classes & Assignments -->
+            <div class="dashboard-left-col">
+              <!-- Today's Schedule -->
+              <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fa-solid fa-calendar-day"></i><span data-i18n="dash-today-classes">오늘의 수업</span></h3>
+                  <button class="btn btn-secondary btn-sm" onclick="app.switchTab('schedule')" data-i18n="btn-go-timetable">시간표 이동</button>
+                </div>
+                <div class="dashboard-list" id="dash-today-classes-list">
+                  <!-- JS inserts items here -->
+                </div>
+              </div>
+
+              <!-- Ongoing Assignments -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fa-solid fa-list-check"></i><span data-i18n="dash-urgent-tasks">진행 중인 과제</span></h3>
+                  <button class="btn btn-secondary btn-sm" onclick="app.switchTab('tasks')" data-i18n="btn-go-tasks">과제 관리</button>
+                </div>
+                <div class="dashboard-list" id="dash-assignments-list">
+                  <!-- JS inserts items here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Upcoming Exams -->
+            <div class="dashboard-right-col">
+              <div class="card" style="height: 100%;">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fa-solid fa-bullhorn"></i><span data-i18n="dash-upcoming-exams">시험 디데이 (D-Day)</span></h3>
+                  <button class="btn btn-secondary btn-sm" onclick="app.switchTab('tasks')" data-i18n="btn-go-exams">시험 관리</button>
+                </div>
+                <div class="dashboard-list" id="dash-exams-list">
+                  <!-- JS inserts items here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             2. CLASS SCHEDULE VIEW
+             ========================================== -->
+        <section id="section-schedule" class="page-section">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-calendar-days"></i><span data-i18n="schedule-title">수업 시간표</span></h3>
+              <button class="btn btn-primary" id="btn-add-class" data-i18n="btn-add-class">수업 추가</button>
+            </div>
+            
+            <div class="timetable-container">
+              <div class="timetable-grid" id="timetable-grid">
+                <!-- Headers -->
+                <div class="timetable-header-cell">Time</div>
+                <div class="timetable-header-cell" data-i18n="day-mon">월</div>
+                <div class="timetable-header-cell" data-i18n="day-tue">화</div>
+                <div class="timetable-header-cell" data-i18n="day-wed">수</div>
+                <div class="timetable-header-cell" data-i18n="day-thu">목</div>
+                <div class="timetable-header-cell" data-i18n="day-fri">금</div>
+
+                <!-- Time slots 9:00 to 20:00 (11 slots) -->
+                <!-- Filled dynamically by JavaScript or coded for structures -->
+              </div>
+            </div>
+
+            <!-- Class List with Delete Operations -->
+            <div class="classes-list-section">
+              <h4 style="font-weight: 700; margin-bottom: 16px;" data-i18n="schedule-list-heading">등록된 수업 정보</h4>
+              <div class="class-list-grid" id="registered-classes-list">
+                <!-- JS inserts class cards here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             3. TASKS & EXAMS VIEW
+             ========================================== -->
+        <section id="section-tasks" class="page-section">
+          <div class="grid-2">
+            <!-- Assignment Column -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-file-signature"></i><span data-i18n="tasks-assignment-title">과제 관리</span></h3>
+                <button class="btn btn-primary" id="btn-add-task" data-i18n="btn-add-task">과제 추가</button>
+              </div>
+
+              <!-- Filter Buttons -->
+              <div class="task-filters">
+                <button class="task-filter-btn active" data-filter="all" data-i18n="filter-all">전체</button>
+                <button class="task-filter-btn" data-filter="pending" data-i18n="filter-pending">진행 중</button>
+                <button class="task-filter-btn" data-filter="completed" data-i18n="filter-completed">완료됨</button>
+              </div>
+
+              <!-- List Container -->
+              <div class="task-list-wrapper">
+                <div class="task-list" id="assignment-manager-list">
+                  <!-- JS inserts assignment items here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Exam Column -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-pen-fancy"></i><span data-i18n="tasks-exam-title">시험 관리</span></h3>
+                <button class="btn btn-primary" id="btn-add-exam" data-i18n="btn-add-exam">시험 추가</button>
+              </div>
+
+              <div class="exam-list" id="exam-manager-list">
+                <!-- JS inserts exam cards here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             4. KU LIFE INFO VIEW (CARD LAYOUT)
+             ========================================== -->
+        <section id="section-life" class="page-section">
+          <div style="margin-bottom: 24px;">
+            <h2 style="font-weight: 800; font-size: 1.6rem; margin-bottom: 6px;" data-i18n="life-title">고려대학교 생활 적응 가이드</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;" data-i18n="life-subtitle">고려대학교 서울캠퍼스(안암) 이용에 꼭 필요한 시설 및 학사 지원 정보를 제공합니다.</p>
+          </div>
+
+          <div class="life-grid">
+            <!-- 1. Campus Map -->
+            <div class="card life-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-map-location-dot"></i><span data-i18n="life-map-title">캠퍼스 지도</span></h3>
+              </div>
+              <div class="life-card-content">
+                <p class="life-card-desc" data-i18n="life-map-desc">고려대학교 서울 캠퍼스는 인문사회계, 자연계, 녹지 캠퍼스로 나뉘어 있습니다. 처음 방문하는 건물을 쉽게 찾아보세요.</p>
+                <div class="life-card-details-box">
+                  <div class="life-detail-item"><i class="fa-solid fa-train"></i><span data-i18n="life-map-sub1">인문사회계: 지하철 6호선 안암역 1/2번 출구, 고려대역 1번 출구</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-flask"></i><span data-i18n="life-map-sub2">자연계: 안암역 3/4번 출구 (하나스퀘어 방면)</span></div>
+                </div>
+              </div>
+              <div class="life-card-footer">
+                <a href="https://www.korea.edu/mbshome/mbs/en/subview.action?id=en_020601000000" target="_blank" class="btn btn-secondary btn-sm" style="text-align: center;"><i class="fa-solid fa-location-arrow"></i><span data-i18n="life-btn-map">공식 캠퍼스맵</span></a>
+              </div>
+            </div>
+
+            <!-- 2. Central Library -->
+            <div class="card life-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-book-open"></i><span data-i18n="life-lib-title">중앙도서관 이용 안내</span></h3>
+              </div>
+              <div class="life-card-content">
+                <p class="life-card-desc" data-i18n="life-lib-desc">도서 대출, 열람실 좌석 예약, 스터디룸 이용 방법 및 주요 도서관 위치 안내를 제공합니다.</p>
+                <div class="life-card-details-box">
+                  <div class="life-detail-item"><i class="fa-solid fa-clock"></i><span data-i18n="life-lib-sub1">일반 열람실: 24시간 개방 (일부 제한)</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-mobile-screen"></i><span data-i18n="life-lib-sub2">좌석 예약: 도서관 모바일 앱 설치 후 예약 필수</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-location-dot"></i><span data-i18n="life-lib-sub3">주요 위치: 중앙도서관(신관), 백주년기념삼성관(CDL), 과학도서관</span></div>
+                </div>
+              </div>
+              <div class="life-card-footer">
+                <a href="https://library.korea.ac.kr" target="_blank" class="btn btn-secondary btn-sm" style="text-align: center;"><i class="fa-solid fa-link"></i><span data-i18n="life-btn-lib">도서관 홈페이지</span></a>
+              </div>
+            </div>
+
+            <!-- 3. Student Cafeteria -->
+            <div class="card life-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-utensils"></i><span data-i18n="life-cafe-title">학생식당 정보</span></h3>
+              </div>
+              <div class="life-card-content">
+                <p class="life-card-desc" data-i18n="life-cafe-desc">캠퍼스 내에서 저렴하고 든든하게 식사할 수 있는 주요 학생식당 안내입니다.</p>
+                <div class="life-card-details-box">
+                  <div class="life-detail-item"><i class="fa-solid fa-circle-chevron-right"></i><span data-i18n="life-cafe-sub1">학생회관 식당: 학생회관 2층 (가장 큰 규모)</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-circle-chevron-right"></i><span data-i18n="life-cafe-sub2">애지헌 식당: 교우회관 근처 (교직원 및 학생 이용 가능)</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-circle-chevron-right"></i><span data-i18n="life-cafe-sub3">이공계 학생식당: 애기능 학생회관 내 위치</span></div>
+                </div>
+              </div>
+              <div class="life-card-footer">
+                <a href="https://www.korea.edu/mbshome/mbs/en/subview.action?id=en_020605000000" target="_blank" class="btn btn-secondary btn-sm" style="text-align: center;"><i class="fa-solid fa-utensils"></i><span data-i18n="life-btn-cafe">편의시설 정보</span></a>
+              </div>
+            </div>
+
+            <!-- 4. Global Services Center -->
+            <div class="card life-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-globe"></i><span data-i18n="life-gsc-title">국제처 (Global Services)</span></h3>
+              </div>
+              <div class="life-card-content">
+                <p class="life-card-desc" data-i18n="life-gsc-desc">외국인 유학생의 비자, 학업 상담, 생활 정착 및 교류 프로그램을 총괄 관리하는 부서입니다.</p>
+                <div class="life-card-details-box">
+                  <div class="life-detail-item"><i class="fa-solid fa-envelope"></i><span>admission@korea.ac.kr / exchange@korea.ac.kr</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-phone"></i><span>+82-2-3290-5156~7</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-location-dot"></i><span data-i18n="life-gsc-sub3">위치: 동원글로벌리더십홀 2층 국제처</span></div>
+                </div>
+              </div>
+              <div class="life-card-footer">
+                <a href="https://oia.korea.ac.kr" target="_blank" class="btn btn-secondary btn-sm" style="text-align: center;"><i class="fa-solid fa-house-user"></i><span data-i18n="life-btn-gsc">국제처 홈페이지</span></a>
+              </div>
+            </div>
+
+            <!-- 5. Notices -->
+            <div class="card life-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-square-rss"></i><span data-i18n="life-notice-title">학교 공지사항</span></h3>
+              </div>
+              <div class="life-card-content">
+                <p class="life-card-desc" data-i18n="life-notice-desc">포털에 올라오는 학사 일정 변경, 수강 신청 안내, 졸업 요건 등 중요 공지사항 바로가기를 제공합니다.</p>
+                <div class="life-card-details-box">
+                  <div class="life-detail-item"><i class="fa-solid fa-clipboard-list"></i><span data-i18n="life-notice-sub1">일반공지: 장학금, 행사, 학사 변경점 확인 필수</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-arrow-right-to-bracket"></i><span data-i18n="life-notice-sub2">포털(KUPID): 성적 조회 및 이메일 수신 확인</span></div>
+                </div>
+              </div>
+              <div class="life-card-footer">
+                <a href="https://portal.korea.ac.kr" target="_blank" class="btn btn-secondary btn-sm" style="text-align: center;"><i class="fa-solid fa-shield-halved"></i><span data-i18n="life-btn-notice">KUPID 포털 바로가기</span></a>
+              </div>
+            </div>
+
+            <!-- 6. Scholarships & Calendar -->
+            <div class="card life-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-award"></i><span data-i18n="life-scholarship-title">장학금 및 학사 일정</span></h3>
+              </div>
+              <div class="life-card-content">
+                <p class="life-card-desc" data-i18n="life-scholarship-desc">학기 등록금 지원 장학제도 및 학기 개시일, 수강정정 기간, 휴·복학 신청 기간 등을 한눈에 확인하세요.</p>
+                <div class="life-card-details-box">
+                  <div class="life-detail-item"><i class="fa-solid fa-gift"></i><span data-i18n="life-schol-sub1">유학생 장학금: Global Leader, Anam Global 등</span></div>
+                  <div class="life-detail-item"><i class="fa-solid fa-calendar-check"></i><span data-i18n="life-schol-sub2">학사정보 안내: sugang.korea.ac.kr 에서 상세 일정 확인</span></div>
+                </div>
+              </div>
+              <div class="life-card-footer">
+                <a href="https://sugang.korea.ac.kr" target="_blank" class="btn btn-secondary btn-sm" style="text-align: center;"><i class="fa-solid fa-calendar-days"></i><span data-i18n="life-btn-schol">학사일정 바로가기</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             5. KOREAN LEARNING SUPPORT VIEW
+             ========================================== -->
+        <section id="section-korean" class="page-section">
+          <div class="korean-grid">
+            <!-- Left Side: Phrases & Expressions Library -->
+            <div class="card">
+              <div class="card-header" style="margin-bottom: 0;">
+                <h3 class="card-title"><i class="fa-solid fa-language"></i><span data-i18n="korean-title">대학생활 서바이벌 한국어</span></h3>
+              </div>
+              
+              <!-- Tabs navigation -->
+              <nav class="learning-tab-nav" id="learning-tabs">
+                <button class="learning-tab-btn active" data-tab="tab-email" data-i18n="tab-email">교수님 이메일 예시</button>
+                <button class="learning-tab-btn" data-tab="tab-academic" data-i18n="tab-academic">학업 학술 표현</button>
+                <button class="learning-tab-btn" data-tab="tab-pres-start" data-i18n="tab-pres-start">발표 시작</button>
+                <button class="learning-tab-btn" data-tab="tab-pres-mid" data-i18n="tab-pres-mid">발표 진행</button>
+                <button class="learning-tab-btn" data-tab="tab-pres-end" data-i18n="tab-pres-end">발표 마무리</button>
+              </nav>
+
+              <!-- Expression items will change dynamically based on tabs -->
+              <div class="phrase-card-list" id="korean-phrases-container">
+                <!-- JS inserts phrases here -->
+              </div>
+            </div>
+
+            <!-- Right Side: Email Composer Tool -->
+            <div class="card" style="height: fit-content;">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-envelope-open-text"></i><span data-i18n="composer-title">교수님 이메일 작성기</span></h3>
+              </div>
+              
+              <form id="email-composer-form">
+                <!-- Professor Name -->
+                <div class="form-group">
+                  <label for="comp-prof-name" data-i18n="composer-prof-label">교수님 성함</label>
+                  <input type="text" id="comp-prof-name" class="form-control" placeholder="예: 김고려 교수님" value="" required>
+                </div>
+                <!-- Course Name -->
+                <div class="form-group">
+                  <label for="comp-course-name" data-i18n="composer-course-label">수강 과목명</label>
+                  <input type="text" id="comp-course-name" class="form-control" placeholder="예: 영어학개론" value="" required>
+                </div>
+                <!-- Inquiry Scenario Selection -->
+                <div class="form-group">
+                  <label for="comp-scenario" data-i18n="composer-scenario-label">이메일 작성 목적</label>
+                  <select id="comp-scenario" class="form-control">
+                    <option value="grade" data-i18n="scenario-grade">성적 문의 및 정정 요청</option>
+                    <option value="extension" data-i18n="scenario-extension">과제 제출기한 연장 신청</option>
+                    <option value="absence" data-i18n="scenario-absence">공결/질병 유계 결석 신청</option>
+                    <option value="meeting" data-i18n="scenario-meeting">면담 약속 잡기</option>
+                  </select>
+                </div>
+                <!-- Custom Details -->
+                <div class="form-group">
+                  <label for="comp-details" data-i18n="composer-details-label">상세 사유 또는 하고 싶은 말</label>
+                  <textarea id="comp-details" class="form-control" placeholder="예: 몸살감기가 심해 금일 수업에 참석하기 어렵습니다." required></textarea>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                  <button type="button" class="btn btn-secondary" id="btn-generate-email" style="flex: 1;" data-i18n="btn-generate">메일 완성하기</button>
+                  <button type="button" class="btn btn-primary" id="btn-copy-email" style="flex: 1;" data-i18n="btn-copy">이메일 복사</button>
+                </div>
+              </form>
+
+              <!-- Live Output Area -->
+              <div class="composer-output-box" id="email-output-box">
+                <!-- Generated email text will be displayed here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             6. MY PAGE VIEW
+             ========================================== -->
+        <section id="section-mypage" class="page-section">
+          <!-- Profile Card -->
+          <div class="card profile-card">
+            <div class="profile-avatar-container">
+              <div class="profile-avatar" id="profile-avatar-initials">손</div>
+            </div>
+            
+            <div class="profile-details-grid">
+              <div class="profile-field">
+                <span class="profile-field-label" data-i18n="my-name">이름</span>
+                <span class="profile-field-value" id="profile-display-name">손옥영</span>
+              </div>
+              <div class="profile-field">
+                <span class="profile-field-label" data-i18n="my-student-id">학번</span>
+                <span class="profile-field-value" id="profile-display-student-id">2025130931</span>
+              </div>
+              <div class="profile-field">
+                <span class="profile-field-label" data-i18n="my-dept">학과</span>
+                <span class="profile-field-value" id="profile-display-department">영어영문학과</span>
+              </div>
+              <div class="profile-field">
+                <span class="profile-field-label" data-i18n="my-motto">학기 목표 / 각오</span>
+                <span class="profile-field-value" id="profile-display-motto" style="font-weight: 500; font-style: italic; color: var(--text-muted);">한국 생활 완벽하게 적응하기!</span>
+              </div>
+            </div>
+
+            <div class="profile-edit-btn-wrap">
+              <button class="btn btn-primary" id="btn-edit-profile" data-i18n="btn-edit-profile">내 정보 수정</button>
+            </div>
+          </div>
+
+          <!-- Academic Counters Block -->
+          <div class="stats-grid-mypage">
+            <div class="stats-card-mypage">
+              <div class="stats-card-value" id="mypage-classes-count">0</div>
+              <div class="stats-card-label" data-i18n="my-stat-classes">등록된 과목 수</div>
+            </div>
+            <div class="stats-card-mypage">
+              <div class="stats-card-value" id="mypage-assignments-count">0</div>
+              <div class="stats-card-label" data-i18n="my-stat-assignments">수행 중인 과제 수</div>
+            </div>
+            <div class="stats-card-mypage">
+              <div class="stats-card-value" id="mypage-exams-count">0</div>
+              <div class="stats-card-label" data-i18n="my-stat-exams">다가오는 시험 수</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================
+       MODALS
+       ========================================== -->
+
+  <!-- Add/Edit Class Modal -->
+  <div class="modal-overlay" id="modal-class">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="class-modal-title" data-i18n="modal-class-add-title">수업 일정 추가</h3>
+        <button class="modal-close" onclick="app.closeModal('modal-class')">&times;</button>
+      </div>
+      <form id="form-class">
+        <input type="hidden" id="class-id-input">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="class-name-input" data-i18n="label-class-name">수업명</label>
+            <input type="text" id="class-name-input" class="form-control" required placeholder="예: 영어학개론">
+          </div>
+          <div class="form-group">
+            <label for="class-room-input" data-i18n="label-classroom">강의실</label>
+            <input type="text" id="class-room-input" class="form-control" required placeholder="예: 서관 301호">
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="class-day-input" data-i18n="label-day">요일</label>
+              <select id="class-day-input" class="form-control" required>
+                <option value="1" data-i18n="day-mon">월요일</option>
+                <option value="2" data-i18n="day-tue">화요일</option>
+                <option value="3" data-i18n="day-wed">수요일</option>
+                <option value="4" data-i18n="day-thu">목요일</option>
+                <option value="5" data-i18n="day-fri">금요일</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="class-color-input" data-i18n="label-color">테마 색상</label>
+              <div class="color-picker" id="color-picker-container">
+                <span class="color-option theme-crimson selected" data-theme="theme-crimson"></span>
+                <span class="color-option theme-amber" data-theme="theme-amber"></span>
+                <span class="color-option theme-teal" data-theme="theme-teal"></span>
+                <span class="color-option theme-blue" data-theme="theme-blue"></span>
+                <span class="color-option theme-indigo" data-theme="theme-indigo"></span>
+                <span class="color-option theme-emerald" data-theme="theme-emerald"></span>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="class-start-input" data-i18n="label-start-time">시작 시간</label>
+              <input type="time" id="class-start-input" class="form-control" required value="09:00">
+            </div>
+            <div class="form-group">
+              <label for="class-end-input" data-i18n="label-end-time">종료 시간</label>
+              <input type="time" id="class-end-input" class="form-control" required value="10:30">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-class')" data-i18n="btn-cancel">취소</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btn-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Task Modal -->
+  <div class="modal-overlay" id="modal-task">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="task-modal-title" data-i18n="modal-task-add-title">과제 추가</h3>
+        <button class="modal-close" onclick="app.closeModal('modal-task')">&times;</button>
+      </div>
+      <form id="form-task">
+        <input type="hidden" id="task-id-input">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="task-name-input" data-i18n="label-task-name">과제명</label>
+            <input type="text" id="task-name-input" class="form-control" required placeholder="예: 에세이 제출">
+          </div>
+          <div class="form-group">
+            <label for="task-course-input" data-i18n="label-task-course">수강 과목</label>
+            <input type="text" id="task-course-input" class="form-control" required placeholder="예: 영어학개론">
+          </div>
+          <div class="form-group">
+            <label for="task-deadline-input" data-i18n="label-deadline">마감 기한</label>
+            <input type="datetime-local" id="task-deadline-input" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-task')" data-i18n="btn-cancel">취소</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btn-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Exam Modal -->
+  <div class="modal-overlay" id="modal-exam">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="exam-modal-title" data-i18n="modal-exam-add-title">시험 일정 추가</h3>
+        <button class="modal-close" onclick="app.closeModal('modal-exam')">&times;</button>
+      </div>
+      <form id="form-exam">
+        <input type="hidden" id="exam-id-input">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="exam-name-input" data-i18n="label-exam-name">시험구분 (예: 중간고사/기말고사)</label>
+            <input type="text" id="exam-name-input" class="form-control" required placeholder="예: 중간고사">
+          </div>
+          <div class="form-group">
+            <label for="exam-course-input" data-i18n="label-exam-course">수강 과목</label>
+            <input type="text" id="exam-course-input" class="form-control" required placeholder="예: 영어학개론">
+          </div>
+          <div class="form-group">
+            <label for="exam-date-input" data-i18n="label-exam-date">시험 일시</label>
+            <input type="datetime-local" id="exam-date-input" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-exam')" data-i18n="btn-cancel">취소</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btn-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="modal-profile">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 data-i18n="modal-profile-title">내 정보 수정</h3>
+        <button class="modal-close" onclick="app.closeModal('modal-profile')">&times;</button>
+      </div>
+      <form id="form-profile">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="profile-name-input" data-i18n="label-profile-name">이름</label>
+            <input type="text" id="profile-name-input" class="form-control" required value="손옥영">
+          </div>
+          <div class="form-group">
+            <label for="profile-student-id-input" data-i18n="label-profile-student-id">학번</label>
+            <input type="text" id="profile-student-id-input" class="form-control" required value="2025130931">
+          </div>
+          <div class="form-group">
+            <label for="profile-department-input" data-i18n="label-profile-dept">학과</label>
+            <input type="text" id="profile-department-input" class="form-control" required value="영어영문학과">
+          </div>
+          <div class="form-group">
+            <label for="profile-motto-input" data-i18n="label-profile-motto">학기 목표 / 각오</label>
+            <input type="text" id="profile-motto-input" class="form-control" value="한국 생활 완벽하게 적응하기!">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="app.closeModal('modal-profile')" data-i18n="btn-cancel">취소</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btn-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
